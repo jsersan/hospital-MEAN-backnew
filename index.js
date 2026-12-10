@@ -110,13 +110,16 @@ if (require.main === module) {
   });
 }
 
-module.exports = app;
+// Solo escuchar en puerto cuando se ejecuta en local (node index.js)
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log('\n🎉 ================================');
+    console.log('🏥 HOSPITAL MEAN BACKEND');
+    console.log('🎉 ================================');
+    console.log(`🚀 Servidor corriendo en puerto ${PORT}`);
+    console.log(`🌍 Entorno: ${process.env.NODE_ENV || 'development'}`);
+    console.log('🎉 ================================\n');
+  });
+}
 
-app.listen(PORT, () => {
-  console.log('\n🎉 ================================');
-  console.log('🏥 HOSPITAL MEAN BACKEND');
-  console.log('🎉 ================================');
-  console.log(`🚀 Servidor corriendo en puerto ${PORT}`);
-  console.log(`🌍 Entorno: ${process.env.NODE_ENV || 'development'}`);
-  console.log('🎉 ================================\n');
-});
+module.exports = app;
