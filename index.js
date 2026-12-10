@@ -103,6 +103,15 @@ app.get('*', (req, res) => {
 
 const PORT = process.env.PORT || 3000;
 
+// Solo escuchar en puerto cuando se ejecuta en local (node index.js)
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`🚀 Servidor corriendo en puerto ${PORT}`);
+  });
+}
+
+module.exports = app;
+
 app.listen(PORT, () => {
   console.log('\n🎉 ================================');
   console.log('🏥 HOSPITAL MEAN BACKEND');
